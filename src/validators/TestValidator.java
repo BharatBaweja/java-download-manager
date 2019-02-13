@@ -2,6 +2,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.io.*;
 
+
 // Java program to validate an url in Java
 class URLValidator
 {
@@ -9,8 +10,8 @@ class URLValidator
 			"^((((https?|ftps?|gopher|telnet|nntp)://)|(mailto:|news:))" +
 			"(%[0-9A-Fa-f]{2}|[-()_.!~*';/?:@&=+$,A-Za-z0-9])+)" +
 			"([).!';/?:,][[:blank:]])?$";
-	public static final Pattern URL_PATTERN = Pattern.compile(URL_REGEX);
-	public static boolean urlValidator(String url) {
+	Pattern URL_PATTERN = Pattern.compile(URL_REGEX);
+	public boolean urlValidator(String url) {
 		if (url == null) {
 			return false;
 		}
@@ -18,20 +19,14 @@ class URLValidator
 		return matcher.matches();
 	}
 }
-	class DirectoryExists
-	 {       
-        File dir = new File("C:\\Users\\user\\Desktop\\Download_Manager\\src\\validators");
-        // Tests whether the directory exists.
-        boolean exists = dir.exists();
-        System.out.println("Directory " + dir.getPath() + " exists: " + exists);    
-    }
     class TestValidator{
-	public static void main(String[] args)
+	public static void main(String args[])
 	{
-		String url = "https://www.github.com/";
-
+		URLValidator url1 = new URLValidator();
+		String url = "https://www.github.c/";
+		boolean urlVal = url1.urlValidator(url);
 		// Validate an url
-		if (urlValidator(url)) {
+		if (urlVal) {
 			System.out.print("The URL " + url + " is valid");
 		}
 		else {
