@@ -1,0 +1,4 @@
+classes/
+logs/*.log
+file/file.txt
+.DS_Store
